@@ -52,19 +52,19 @@ variable "agent" {
 
 variable "portainer_version" {
   type        = string
-  default     = "2.45.5"
+  default     = "2.45.6"
   nullable    = false
-  description = "Tag of the portainer/portainer-ce and portainer/agent images, such as \"2.45.5\". Change image_digest and agent_image_digest with it."
+  description = "Tag of the portainer/portainer-ce and portainer/agent images, such as \"2.45.6\". Change image_digest and agent_image_digest with it."
 
   validation {
     condition     = can(regex("^[A-Za-z0-9_][A-Za-z0-9_.-]*$", var.portainer_version))
-    error_message = "portainer_version must be an image tag, such as \"2.45.5\"."
+    error_message = "portainer_version must be an image tag, such as \"2.45.6\"."
   }
 }
 
 variable "image_digest" {
   type        = string
-  default     = "sha256:5511b5ce4f5d40edc4cacb639e1e901cb13483caebbe921fd8b2818bfe556d6a"
+  default     = "sha256:5f54937b7cd8db38d917f529153ad77bdd79752fc6beef9b34b45c6ef305ab9f"
   nullable    = false
   description = "Digest of docker.io/portainer/portainer-ce for portainer_version. Podman pulls by the digest, so a tag that moves upstream can't change what runs."
 
@@ -76,7 +76,7 @@ variable "image_digest" {
 
 variable "agent_image_digest" {
   type        = string
-  default     = "sha256:e6415d010372784d42693789b3d5f4931aa7d5edf9fa2fd3490755fedb0325da"
+  default     = "sha256:ad0da6eb9c15136cbb31b4da6fd4cf0a28e47cdb37e2ed191f2be41af561c30d"
   nullable    = false
   description = "Digest of docker.io/portainer/agent for portainer_version."
 
